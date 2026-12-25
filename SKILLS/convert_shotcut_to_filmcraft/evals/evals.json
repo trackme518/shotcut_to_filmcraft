@@ -1,0 +1,26 @@
+{
+  "skill_name": "convert_shotcut_to_filmcraft",
+  "evals": [
+    {
+      "id": 0,
+      "name": "convert-shotcut-project",
+      "prompt": "I have a Shotcut edit at /path/to/horizontal.mlt. Convert it to a FilmCraft project using the convert_shotcut_to_filmcraft skill. Put the .fcproj in the same directory as the converter script (default), don't touch the original .mlt, and don't copy media.",
+      "expected_output": "A FilmCraft schema v19 .fcproj named horizontal.fcproj next to the script, project name horizontal, all 38 timeline entries with exact start/duration/source-in, linked audio tracks, embedded LUT, mapped motion/opacity/levels/lumetri effects, V5 disabled, reopen missingMedia=0, and original horizontal.mlt hash unchanged.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "filter-fidelity-check",
+      "prompt": "Convert my Shotcut project with 1920x1200 overlay clips, affine Size/Position/Rotate, contrast lift_gamma_gain, brightness opacity and qtblend Screen mode. Make sure scaling and filters match Shotcut, and tell me which filters were mapped.",
+      "expected_output": "1920x1200 non-affine clips scaled to 180% centered; affine clips contain-fitted into the rect (e.g. ~201.58% at [1921.6,1080] for the tested rect); lift_gamma_gain mapped to levels; brightness alpha mapped to intrinsic opacity; qtblend mode 14 mapped to opacity blend Screen; disabled filters omitted; summary reports counts.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "open-document-error",
+      "prompt": "FilmCraft says: The document “converted.fcproj” could not be opened. FilmCraft cannot open files in the “FilmCraft Project” format. Is my converted project broken? How do I open it?",
+      "expected_output": "Explain the file is likely valid and the error can come from macOS document opening. Instruct launching FilmCraft first and using File > Open (Cmd+O), or running /Applications/FilmCraft.app/Contents/MacOS/FilmCraft /path/to/converted.fcproj from Terminal. Optionally verify with JSON schema checks or the converter's reopen missingMedia=0 check.",
+      "files": []
+    }
+  ]
+}

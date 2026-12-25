@@ -1,0 +1,9 @@
+# convert_shotcut_to_filmcraft uses only the Python 3.9+ standard library.
+# No third-party packages are required, so no virtual environment is needed.
+#
+# If dependencies are added later:
+#   python3 -m venv .venv
+#   source .venv/bin/activate
+#   python3 -m pip install --upgrade pip
+#   python3 -m pip install <packages>
+#   pip freeze > requirements.freeze.txt
